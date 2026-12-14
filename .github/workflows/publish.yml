@@ -140,7 +140,7 @@ jobs:
         run: python scripts/orchestrator.py ${{ steps.fase.outputs.fase }}
 
       - name: Guardar estado actualizado (queue.json / pending_normal.json)
-        if: steps.reservar.outputs.skip != 'true'
+        if: ${{ always() && steps.reservar.outputs.skip != 'true' }}
         run: |
           git config user.name "repost-bot"
           git config user.email "repost-bot@users.noreply.github.com"

@@ -34,6 +34,14 @@ def _access_token():
     return os.environ["IG_ACCESS_TOKEN"]
 
 
+def _check(resp, paso: str) -> None:
+    """Como raise_for_status(), pero antes imprime el mensaje real que devolvió
+    Meta (sirve para saber POR QUÉ falló: token vencido, caption, video, etc.)."""
+    if not resp.ok:
+        print(f"[Instagram] Error en '{paso}': HTTP {resp.status_code} -> {resp.text}")
+    resp.raise_for_status()
+
+
 def create_container(video_url: str, caption: str, trial: bool) -> str:
     """Crea el contenedor de media. Devuelve el creation_id."""
     payload = {
@@ -46,7 +54,7 @@ def create_container(video_url: str, caption: str, trial: bool) -> str:
         payload["trial_params"] = {"graduation_strategy": "MANUAL"}
 
     resp = requests.post(f"{BASE_URL}/{_ig_user_id()}/media", json=payload, timeout=60)
-    resp.raise_for_status()
+    _check(resp, "crear contenedor")
     creation_id = resp.json()["id"]
     print(f"Contenedor creado ({'trial' if trial else 'normal'}): {creation_id}")
     return creation_id
@@ -61,7 +69,7 @@ def wait_until_ready(creation_id: str, timeout_seconds: int = 300, poll_seconds:
             params={"fields": "status_code", "access_token": _access_token()},
             timeout=30,
         )
-        resp.raise_for_status()
+        _check(resp, "consultar estado")
         status = resp.json().get("status_code")
         print(f"Estado del contenedor {creation_id}: {status}")
         if status == "FINISHED":
@@ -80,7 +88,7 @@ def publish_container(creation_id: str) -> str:
         json={"creation_id": creation_id, "access_token": _access_token()},
         timeout=60,
     )
-    resp.raise_for_status()
+    _check(resp, "publicar")
     media_id = resp.json()["id"]
     print(f"Publicado en Instagram: {media_id}")
     return media_id

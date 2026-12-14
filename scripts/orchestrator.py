@@ -55,6 +55,7 @@ LAST_RUN_PATH = ROOT / "state" / "last_run.json"
 
 # Cuánto tiempo tiene que pasar desde el Trial Reel para publicar el Reel
 # normal del mismo video. Antes era 30 minutos, ahora 24 horas.
+MIN_VIDEO_BYTES = 100_000  # menos que esto no puede ser un video real
 NORMAL_DELAY = timedelta(hours=24)
 
 # Margen de tolerancia para no perderse el horario que le toca a un video
@@ -144,8 +145,20 @@ def _is_due(pending_item: dict, force: bool = False) -> bool:
 def _do_fase1() -> None:
     queue = _load_json(QUEUE_PATH)
 
+    def _archivo_valido(v: dict) -> bool:
+        ruta = ROOT / v["file"]
+        if not ruta.exists():
+            return False
+        if ruta.stat().st_size < MIN_VIDEO_BYTES:
+            print(
+                f"Aviso: {v['file']} pesa solo {ruta.stat().st_size} bytes "
+                "(no parece un video real). Se saltea."
+            )
+            return False
+        return True
+
     siguiente = next(
-        (v for v in queue if v["status"] == "pending" and (ROOT / v["file"]).exists()),
+        (v for v in queue if v["status"] == "pending" and _archivo_valido(v)),
         None,
     )
     if siguiente is None:
@@ -170,11 +183,20 @@ def _do_fase1() -> None:
 
     print(f"[Fase 1] Procesando video {siguiente['id']} ({siguiente['file']})")
 
-    youtube_id = upload_video(
-        video_path=str(ROOT / siguiente["file"]),
-        title=titulo_youtube,
-        description=descripcion_youtube,
-    )
+    youtube_id = siguiente.get("youtube_video_id")
+    if youtube_id:
+        # Un intento anterior ya subió este video a YouTube pero falló en
+        # Instagram. No lo subimos de nuevo para no duplicarlo.
+        print(f"YouTube: este video ya estaba subido ({youtube_id}). No se vuelve a subir.")
+    else:
+        youtube_id = upload_video(
+            video_path=str(ROOT / siguiente["file"]),
+            title=titulo_youtube,
+            description=descripcion_youtube,
+        )
+        # Guardamos el ID enseguida, antes de tocar Instagram.
+        siguiente["youtube_video_id"] = youtube_id
+        _save_json(QUEUE_PATH, queue)
 
     ig_trial_id = publish_reel(video_url=video_url, caption=caption, trial=True)
 

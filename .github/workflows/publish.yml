@@ -1,13 +1,13 @@
 name: Publicar videos (YouTube + Instagram)
 
 on:
-  # 4 horarios por día, hora Argentina (UTC-3): 09:00 / 13:00 / 17:00 / 21:00
-  # -> 12:00 / 16:00 / 20:00 / 00:00 UTC. En cada uno de estos horarios se
+  # 4 horarios por día, hora Argentina (UTC-3): 09:12 / 13:12 / 17:12 / 21:12
+  # -> 12:12 / 16:12 / 20:12 / 00:12 UTC. En cada uno de estos horarios se
   # corre el "ciclo" completo: primero publica el Reel normal de cualquier
   # video que ya haya cumplido sus 24hs desde su Trial Reel, y después sube
   # un Trial Reel nuevo del próximo video de la cola.
   schedule:
-    - cron: "0 0,12,16,20 * * *"
+    - cron: "12 0,12,16,20 * * *"
   # Para probar manualmente desde la pestaña "Actions" de GitHub sin esperar
   # al horario. "ciclo" es el modo normal; fase1/fase2 son solo para forzar
   # una fase puntual durante una prueba.

@@ -1,11 +1,5 @@
 [
   {
-    "id": "J3",
-    "video_url": "https://raw.githubusercontent.com/maicodavid3-beep/tiktok-repost-bot/main/videos/J3.mp4",
-    "caption": "Las cosas que hacemos con tal de llegar a Japón sin jetlag 😂🇯🇵✈️ #viaje #japon #chicadelosalineadores #travel",
-    "trial_posted_at": "2026-12-14T16:03:31.624844+00:00"
-  },
-  {
     "id": "J4",
     "video_url": "https://raw.githubusercontent.com/maicodavid3-beep/tiktok-repost-bot/main/videos/J4.mp4",
     "caption": "Mi primera vez en el 7 eleven de Japón y me voló la cabeza 🇯🇵❤️ #japon #viaje #chicadelosalineadores #7eleven",
@@ -22,5 +16,11 @@
     "video_url": "https://raw.githubusercontent.com/maicodavid3-beep/tiktok-repost-bot/main/videos/J6.mp4",
     "caption": "Vine a Japón a hacer este trend únicamente jajajaja 🇯🇵❤️ #japon #viaje #chicadelosalineadores #lipsync #trend",
     "trial_posted_at": "2026-12-15T12:29:47.086027+00:00"
+  },
+  {
+    "id": "J7",
+    "video_url": "https://raw.githubusercontent.com/maicodavid3-beep/tiktok-repost-bot/main/videos/J7.mp4",
+    "caption": "Buscando productos odontologicos para probar en Japón 🇯🇵❤️ #japon #viaje #alineadoresinvisibles #chicadelosalineadores",
+    "trial_posted_at": "2026-12-15T16:14:32.907286+00:00"
   }
 ]

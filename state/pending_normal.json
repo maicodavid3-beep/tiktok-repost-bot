@@ -1,17 +1,5 @@
 [
   {
-    "id": "J1",
-    "video_url": "https://raw.githubusercontent.com/maicodavid3-beep/tiktok-repost-bot/main/videos/J1.mp4",
-    "caption": "Como fue volar 36hs de Argentina a Japon, comienza el viaje😍✈️🇯🇵 #japon #viaje #chicadelosalineadores #vuelo #aeropuerto",
-    "trial_posted_at": "2026-12-14T01:20:44.224084+00:00"
-  },
-  {
-    "id": "J2",
-    "video_url": "https://raw.githubusercontent.com/maicodavid3-beep/tiktok-repost-bot/main/videos/J2.mp4",
-    "caption": "Como puede ser que perdí los retenedores antes de salir del viaje 😂 #alineadoresinvisibles #viaje #japon #chicadelosalineadores",
-    "trial_posted_at": "2026-12-14T12:02:37.046268+00:00"
-  },
-  {
     "id": "J3",
     "video_url": "https://raw.githubusercontent.com/maicodavid3-beep/tiktok-repost-bot/main/videos/J3.mp4",
     "caption": "Las cosas que hacemos con tal de llegar a Japón sin jetlag 😂🇯🇵✈️ #viaje #japon #chicadelosalineadores #travel",
@@ -28,5 +16,11 @@
     "video_url": "https://raw.githubusercontent.com/maicodavid3-beep/tiktok-repost-bot/main/videos/J5.mp4",
     "caption": "Si van a venir a Japón de argentina, les enseño a convertir los yenes japoneses a peso argentino fácil 🇯🇵❤️ #tutorial #viaje #japon #chicadelosalineadores",
     "trial_posted_at": "2026-12-15T00:13:42.106571+00:00"
+  },
+  {
+    "id": "J6",
+    "video_url": "https://raw.githubusercontent.com/maicodavid3-beep/tiktok-repost-bot/main/videos/J6.mp4",
+    "caption": "Vine a Japón a hacer este trend únicamente jajajaja 🇯🇵❤️ #japon #viaje #chicadelosalineadores #lipsync #trend",
+    "trial_posted_at": "2026-12-15T12:29:47.086027+00:00"
   }
 ]

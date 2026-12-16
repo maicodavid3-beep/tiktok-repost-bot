@@ -62,7 +62,13 @@ NORMAL_DELAY = timedelta(hours=24)
 # por unos minutos de atraso/adelanto del disparador (GitHub Actions es
 # "best effort" y puede atrasarse un poco). Un video se considera "listo"
 # un poco antes de cumplir las 24hs exactas de esta manera.
-NORMAL_DELAY_TOLERANCE = timedelta(minutes=15)
+# Son 45 minutos (antes 15) porque, cuando en una corrida se publican varios
+# Reels normales juntos, el Trial Reel de esa misma corrida sale ~15 min por
+# cada uno de espera más tarde. Al día siguiente, con solo 15 min de margen,
+# ese video no llegaba a estar "listo" a tiempo en el mismo horario, se
+# pasaba al horario siguiente y se juntaba con otro: dos Reels normales
+# seguidos en el feed, con 15 min de diferencia.
+NORMAL_DELAY_TOLERANCE = timedelta(minutes=45)
 
 # Si en una misma corrida hay que publicar más de un Reel normal acumulado
 # (por ejemplo tras una corrida perdida), esperamos esto entre uno y otro

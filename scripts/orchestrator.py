@@ -58,6 +58,12 @@ LAST_RUN_PATH = ROOT / "state" / "last_run.json"
 MIN_VIDEO_BYTES = 100_000  # menos que esto no puede ser un video real
 NORMAL_DELAY = timedelta(hours=24)
 
+# Máximo de Reels normales que se publican en UNA corrida programada. Si hay
+# más de uno listo (por ejemplo por una corrida extra fuera de horario), el
+# resto espera al horario siguiente en vez de salir 15 minutos después en el
+# feed. Las pruebas manuales de "fase2" (force) no tienen este límite.
+MAX_NORMALES_POR_CORRIDA = 1
+
 # Margen de tolerancia para no perderse el horario que le toca a un video
 # por unos minutos de atraso/adelanto del disparador (GitHub Actions es
 # "best effort" y puede atrasarse un poco). Un video se considera "listo"
@@ -263,7 +269,16 @@ def _do_fase2(force: bool = False) -> None:
     # Procesamos TODOS los que ya estén listos (no solo el primero), por si
     # se acumuló más de uno (por ejemplo tras una corrida perdida). Si hay
     # más de uno, los espaciamos un poco entre sí.
-    for idx, pending in enumerate(listos):
+    a_publicar = listos if force else listos[:MAX_NORMALES_POR_CORRIDA]
+    diferidos = listos[len(a_publicar):]
+    if diferidos:
+        print(
+            f"[Fase 2] Hay {len(listos)} Reels normales listos; en esta corrida "
+            f"se publica solo {len(a_publicar)}. Esperan al próximo horario: "
+            f"{', '.join(p['id'] for p in diferidos)}"
+        )
+
+    for idx, pending in enumerate(a_publicar):
         item = next((v for v in queue if v["id"] == pending["id"]), None)
         if item is None:
             print(f"Aviso: no se encontró en la cola el video {pending['id']}. Lo descarto de la lista de espera.")
